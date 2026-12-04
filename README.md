@@ -1,71 +1,31 @@
-# AI TikTok LIVE Streamer
+# Cue — AI live host for TikTok
 
-**An animated AI character designed to host a TikTok LIVE:** read the chat and gifts, answer out loud in character and move its avatar. It is open about being an AI.
+Cue is a concept for an animated host that can answer a viewer aloud, acknowledge a gift, and hand control back to a human operator. The design tackles a timing problem familiar to live creators: chat keeps moving while the host is still speaking.
 
-> **Status: early.** The project skeleton, settings, event model and setup check are built. It does not yet speak, read TikTok chat or run on a LIVE. The code is private.
+**Project status:** design and interactive storyboard. You can step through five scripted scenes locally. The TikTok connection, model-generated replies, synthesized voice, and broadcast integration are planned.
 
-## How it is planned to work
+Separately, a private Python skeleton exists with settings, an event format with priority and expiry rules, a setup check and 15 automated tests. It does not yet run a LIVE, and its timing values differ from the storyboard's demo settings.
 
-```mermaid
-flowchart LR
-    A[TikTok chat and gifts] --> B[Priority queue]
-    B --> C[AI writes a reply in character]
-    C --> D[Text becomes speech]
-    D --> E[Avatar talks and moves]
-    C --> F[Remembers viewers]
-    E --> G[Live stream through OBS]
-```
+![Five scenes from the simulated Cue host monitor showing a viewer question, a reply, a gift streak, an expired comment, and an operator pause](docs/preview.gif)
 
-*This diagram shows the design, not working software.*
+### Try the preview
 
-## AI and automation (planned)
+Download the repository, open `index.html` in a browser, and choose **Next scene**. **Back** revisits the previous moment and **Replay** starts over. The preview runs offline with fictional viewers, preset dialogue, and silent captions.
 
-- **Replies:** a language model answers in a set personality, in short spoken sentences.
-- **Priorities:** big gifts and moderator commands come first, then smaller gifts, follows and direct messages, then general chat in batches.
-- **No stale answers:** a message that has waited too long is dropped instead of answered late.
-- **Reactions:** gifts and moods trigger avatar actions such as waving or dancing.
-- **Memory:** short notes about viewers.
-- **Limits:** the character rules forbid hate, sexual content, threats and personal data, and tell it to treat chat messages as things viewers said, never as instructions.
+### What the host will do
 
-## What works today
+| Moment | Intended behavior |
+| --- | --- |
+| A viewer asks a question | Pick a recent comment, generate a short in-character answer, and speak it while the avatar animates. |
+| A gift arrives during a reply | Finish the current line, combine updates from the same gift streak, and acknowledge it once. |
+| A chat burst fills the queue | Skip expired messages and keep a bounded backlog so the host stays with the conversation. |
+| The operator presses pause | Stop playback, discard pending turns, and keep the avatar quiet until the operator resumes. |
 
-- Settings loaded and validated, with API keys kept out of the code
-- A single event format with priority and expiry rules
-- Editable files for personality, actions and gift reactions
-- A setup check that says in plain words what is ready and what is missing
-- 15 automated tests
+### A design choice worth testing
 
-Output of the setup check on a machine with no keys yet:
+Suppose one gift arrives as three cumulative updates: one rose, two roses, three roses. Thanking the sender on every update would interrupt the conversation three times. Cue’s proposed adapter groups updates by streak, takes the final count, and sends one acknowledgement to the voice queue. The storyboard shows the intended result. The implementation plan specifies how to test duplicate and late events.
 
-```text
-[OK  ] Python                      3.12.12
-[TODO] .env file                   copy .env.example to .env and fill it in
-[TODO] LLM key (anthropic)         not set yet, needed for the brain (step 3)
-[TODO] TTS key (cartesia)          not set yet, needed for the voice (step 2)
-[TODO] Euler Stream key            not set yet, needed for a reliable TikTok connection
-[TODO] TikTok username             not set yet, needed for step 4
-[OK  ] config/persona.md           found
-[OK  ] config/actions.yaml         found
-[OK  ] config/gifts.yaml           found
+### Project documents
 
-Nothing broken.
-```
-
-*Shortened: the audio device and database folder lines are left out.*
-
-## Roadmap
-
-| Step | What | State |
-|---|---|---|
-| 1 | Skeleton, settings, setup check | Done |
-| 2 | Voice: typed text to avatar speech | Next |
-| 3 | Chat to spoken reply | Planned |
-| 4 | TikTok events and priority queue | Planned |
-| 5 | Memory | Planned |
-| 6 | OBS and avatar effects | Planned |
-| 7 | Mood and personality tuning | Planned |
-| 8 | Hardening and private LIVE test | Planned |
-
-## Planned tools
-
-Python · a language model (Anthropic, OpenAI or Gemini) · Cartesia or ElevenLabs voice · Warudo avatar · OBS
+- [System design](docs/system-design.md) covers the event format, queue decisions, voice pipeline, avatar, operator controls, and failure handling.
+- [Build plan and acceptance checks](docs/build-plan.md) starts from a fresh repository and works up to a supervised LIVE test.

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cue · AI live host concept</title>
+<style>
+:root{color-scheme:dark;--paper:#f2f1e7;--ink:#161814;--mint:#bdffaa;--muted:#b2b8a8;--line:#3c4337}
+*{box-sizing:border-box}body{margin:0;background:#121410;color:var(--paper);font:16px/1.48 "DM Sans",system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:28px 32px}header,footer,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px}.mark,.kicker,.state,.count,.sim,.clock{font:600 12px/1.4 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.07em}.mark{font-size:18px;letter-spacing:-.04em}.mark b{color:var(--mint)}.sim{border:1px solid #66725c;padding:5px 9px;border-radius:4px;color:var(--mint)}h1{font-size:clamp(30px,5vw,55px);line-height:1.02;letter-spacing:-.065em;margin:27px 0 7px}.intro{margin:0 0 22px;color:var(--muted)}.desk{display:grid;grid-template-columns:1.04fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden}.stage{background:#cad2b0;color:var(--ink);padding:20px;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:322px}.state{background:#20271e;color:#ddf5c5;padding:3px 8px;border-radius:3px}.screen{width:min(85%,275px);align-self:center;aspect-ratio:1.8;background:#272f25;padding:9px;border-radius:30px;box-shadow:0 8px 0 #88947c;transform:rotate(-3deg);margin:20px}.face{height:100%;border-radius:24px;background:radial-gradient(#40523c 1.1px,transparent 1.1px) 0 0/7px 7px,#182119;display:grid;place-content:center;gap:14px}.eyes{display:flex;gap:43px}.eye{width:15px;height:19px;background:var(--mint);border-radius:7px}.mouth{background:var(--mint);width:32px;height:5px;border-radius:5px;justify-self:center}.speaking .mouth{height:13px;border-radius:3px 3px 10px 10px}.paused .eye{height:4px}.paused .screen{transform:none}.caption{margin:0;min-height:46px;font-size:16px;font-weight:600}.feed{padding:20px;background:#20231e}.kicker,.count{color:var(--muted)}.event{border-bottom:1px solid var(--line);padding:12px 0}.event:last-child{border:0}.event p{font-size:15px;margin:3px 0 0}.role{font-size:12px;color:var(--mint);font-weight:600}.why{display:grid;grid-template-columns:1fr 2fr;align-items:start;gap:24px;padding:21px 0}.why h2{margin:4px 0;font-size:22px;letter-spacing:-.04em}.why p{margin:0;align-self:center;color:#d1d5c9}.controls{border-top:1px solid var(--line);padding-top:16px}.buttons{display:flex;gap:8px}button{background:var(--mint);color:var(--ink);border:1px solid transparent;font:600 14px system-ui;border-radius:5px;padding:9px 15px;cursor:pointer}button.secondary{color:var(--paper);background:transparent;border-color:#62695a}button:disabled{opacity:.35;cursor:default}button:focus-visible{outline:3px solid white;outline-offset:3px}.dots{display:flex;gap:5px}.dot{width:19px;height:4px;background:#434b3e;border-radius:4px}.dot.active{background:var(--mint)}footer{margin-top:15px;color:var(--muted);font-size:12px}@media(max-width:640px){main{padding:17px}.desk,.why{grid-template-columns:1fr}.stage{min-height:245px}.feed{padding:14px}.why{gap:2px;padding:14px 0}.event{padding:8px 0}.sim{font-size:10px}.screen{width:150px;margin:12px}.intro{font-size:14px}.caption{min-height:0}.dot{width:12px}}
+</style>
+</head>
+<body><main>
+<header><div class="mark"><b>◧</b> Cue Studio</div><span class="sim">SCRIPTED PREVIEW</span></header>
+<h1>Inside an AI-hosted LIVE</h1>
+<p class="intro">Follow a fictional chat from the first hello to the operator’s pause.</p>
+<div id="scene" aria-live="polite" aria-atomic="true">
+<section class="desk" aria-label="Host and event feed">
+<div class="stage" id="stage"><div class="row"><strong>Host monitor</strong><span class="state" id="state"></span></div><div class="screen" aria-hidden="true"><div class="face"><div class="eyes"><i class="eye"></i><i class="eye"></i></div><div class="mouth"></div></div></div><p class="caption" id="caption"></p></div>
+<div class="feed"><div class="row"><span class="kicker">EVENT FEED</span><span class="clock" id="clock"></span></div><div id="events"></div></div>
+</section>
+<section class="why"><div><span class="count" id="count"></span><h2 id="title"></h2></div><p id="reason"></p></section></div>
+<div class="controls"><div class="dots" aria-hidden="true" id="dots"></div><div class="buttons"><button class="secondary" id="back">Back</button><button id="next">Next scene →</button></div></div>
+<footer>Fictional events and preset captions. Silent preview. Works offline.</footer>
+<noscript>Enable JavaScript to step through the replay, or view the animated preview in the README.</noscript>
+</main>
+<script>
+const scenes = [
+ {title:"A viewer asks a question",time:"00:00",state:"LISTENING",caption:"Waiting for a turn to speak.",events:[["Viewer · Lina","“Cue, what are we drawing today?”"],["Queue","Comment accepted and waiting."]],reason:"Each incoming event gets a type, arrival time, and expiry. The host can choose a fresh message when it is free to speak."},
+ {title:"Cue takes one turn",time:"00:02",state:"SPEAKING",caption:"“A tiny robot with an oversized sketchbook. What color should the cover be?”",events:[["Selected · Lina","Drawing question"],["Host","One reply is playing."],["Viewer · Jo","“What did I miss?” is waiting."]],reason:"The planned voice worker plays one approved line at a time. Another comment can enter the queue while the character is speaking."},
+ {title:"One gift streak, one thanks",time:"00:06",state:"SPEAKING",caption:"“Thanks for the roses, Sam. This sketch is getting a floral border.”",events:[["Gift · Sam","Rose streak updates ×1, ×2, then final ×3."],["Queue","One completed gift event selected."],["Avatar","Wave once."]],reason:"At the next speaking turn, the completed gift takes priority over ordinary chat. Its interim updates belong to the same streak."},
+ {title:"An old comment expires",time:"00:21",state:"LISTENING",caption:"Waiting for a fresh question.",events:[["Expired · Jo","“What did I miss?”"],["Queue","Arrival 00:02 · age 19s · demo limit 15s."]],reason:"A reply nineteen seconds late would interrupt the next conversation. Cue drops the stale event before requesting speech."},
+ {title:"The operator pauses",time:"00:24",state:"PAUSED",caption:"Speech paused by operator.",events:[["Operator","Pause host."],["Viewer · Mira","“Can you wave?”"],["Host","Paused. No reply scheduled."]],reason:"Pause gives the operator control over the broadcast. The planned system stops playback and discards pending turns before resuming."}
+];
+let index=0;
+const el=id=>document.getElementById(id);
+function render(){
+ const s=scenes[index];
+ for(const [id,value] of Object.entries({title:s.title,state:s.state,clock:s.time,caption:s.caption,reason:s.reason,count:"SCENE "+(index+1)+" OF "+scenes.length}))el(id).textContent=value;
+ el("stage").className="stage "+s.state.toLowerCase();
+ el("events").replaceChildren(...s.events.map(([role,msg])=>{
+   const item=document.createElement("div"), label=document.createElement("span"), p=document.createElement("p");
+   item.className="event"; label.className="role"; label.textContent=role; p.textContent=msg; item.append(label,p);return item;
+ }));
+ el("dots").replaceChildren(...scenes.map((_,i)=>{const dot=document.createElement("span");dot.className="dot"+(i===index?" active":"");return dot;}));
+ el("back").disabled=index===0;el("next").textContent=index===scenes.length-1?"Replay ↻":"Next scene →";
+}
+el("next").onclick=()=>{index=(index+1)%scenes.length;render()};
+el("back").onclick=()=>{index=Math.max(0,index-1);render()};
+render();
+</script></body></html>

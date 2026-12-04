@@ -119,3 +119,14 @@ The operator picks the character and voice, chooses what the host answers and se
 ![Control room with the queue, current line, connections and pause button](screenshots/control.png)
 
 During the stream the operator sees what is next, what is being said and what was skipped, and can pause, mute or end at any moment.
+
+# Tools
+
+| Part | Tool |
+|---|---|
+| Application | Python |
+| TikTok LIVE chat and gifts | Euler Stream connection |
+| Replies | A language model: Anthropic, OpenAI or Gemini |
+| Voice | Cartesia or ElevenLabs |
+| Avatar | Warudo |
+| Broadcast | OBS |

@@ -1,16 +1,14 @@
 # AI TikTok Streamer
 
-**An animated AI host for TikTok LIVE** that is designed to answer viewers aloud, thank them for gifts and hand control back to a human operator.
+**An animated AI host for TikTok LIVE** that will answer viewers aloud, thank them for gifts and hand control back to a human operator.
 
-**Status:** design stage. The TikTok connection, AI replies, voice and broadcast are not built yet. The code is private.
-
-> The pictures below are design mockups of a scripted scenario, with made-up viewers and prewritten lines. Nothing here is AI output or a real LIVE.
+> **Project proposal.** This page shows how the finished product will look and work. The screens are concept designs with made-up data.
 
 ## The problem
 
 Chat keeps moving while a host is still speaking. A host that answers everything in order falls further behind, and one that thanks every gift update keeps interrupting itself. The streamer is designed around that timing problem.
 
-## How a stream would work
+## How a stream works
 
 1. A person starts the session, picks the character and keeps the controls: pause, mute and end. The host is labelled as AI.
 2. Viewers chat and send gifts as on any LIVE.
@@ -45,7 +43,7 @@ flowchart LR
 
 Rules handle the timing and safety decisions so they behave the same way every time. The model only writes the words.
 
-## What the AI is designed to do
+## What the AI does
 
 - Stay in one character and reply to one chosen comment with a short spoken line.
 - Choose a movement from a small list, such as idle, smile or wave.
@@ -59,7 +57,7 @@ Rules handle the timing and safety decisions so they behave the same way every t
 
 ## What is automated
 
-| Task | How it is designed to work |
+| Task | How it works |
 |---|---|
 | Duplicate events | The same message or gift delivered twice counts once |
 | Gift streaks | Updates are grouped and thanked once, with the final count |
@@ -76,7 +74,7 @@ Rules handle the timing and safety decisions so they behave the same way every t
 | The model is too slow | The reply is skipped |
 | Voice or audio breaks | The avatar returns to idle and the operator sees the error |
 
-# A stream, moment by moment (mockups)
+# On air, moment by moment
 
 ## 1. A viewer asks a question
 
@@ -108,6 +106,25 @@ Answering 19 seconds late would interrupt the next conversation, so the comment 
 
 The person running the stream can stop the host at any moment.
 
-## Built so far
+# The operator's screens
 
-A private Python skeleton with settings, an event format with priority and expiry rules, a setup check and 15 automated tests. It does not yet run a LIVE, and its timing values differ from those shown here.
+## Set up a stream
+
+![Setup screen with character, reply types, timing and limits](screenshots/setup.png)
+
+The operator picks the character and voice, chooses what the host answers and sets timing and spending limits.
+
+## Live control room
+
+![Control room with the queue, current line, connections and pause button](screenshots/control.png)
+
+During the stream the operator sees what is next, what is being said and what was skipped, and can pause, mute or end at any moment.
+
+# The plan
+
+| Stage | What gets built | How we check it |
+|---|---|---|
+| 1. Replay | Queue, priority and expiry rules, run on recorded events | Automated tests for duplicates, gift streaks and old comments |
+| 2. Voice and avatar | AI replies, speech, captions and movement | Local rehearsals: timing, reply screening, pause |
+| 3. LIVE connection | TikTok events and OBS broadcast | Disconnects, slow responses and spending limit |
+| 4. Supervised LIVE | A short stream with an operator watching | Operator can stop it instantly; review what was skipped |

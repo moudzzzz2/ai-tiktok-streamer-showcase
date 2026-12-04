@@ -1,8 +1,8 @@
 # AI TikTok Streamer
 
-**An animated AI host for TikTok LIVE** that will answer viewers aloud, thank them for gifts and hand control back to a human operator.
+**An animated AI host for TikTok LIVE** that answers viewers aloud, thanks them for gifts and hands control back to a human operator.
 
-> **Project proposal.** This page shows how the finished product will look and work. The screens are concept designs with made-up data.
+> **Concept showcase.** The product experience, shown through designs with made-up data.
 
 ## The problem
 
@@ -119,12 +119,3 @@ The operator picks the character and voice, chooses what the host answers and se
 ![Control room with the queue, current line, connections and pause button](screenshots/control.png)
 
 During the stream the operator sees what is next, what is being said and what was skipped, and can pause, mute or end at any moment.
-
-# The plan
-
-| Stage | What gets built | How we check it |
-|---|---|---|
-| 1. Replay | Queue, priority and expiry rules, run on recorded events | Automated tests for duplicates, gift streaks and old comments |
-| 2. Voice and avatar | AI replies, speech, captions and movement | Local rehearsals: timing, reply screening, pause |
-| 3. LIVE connection | TikTok events and OBS broadcast | Disconnects, slow responses and spending limit |
-| 4. Supervised LIVE | A short stream with an operator watching | Operator can stop it instantly; review what was skipped |

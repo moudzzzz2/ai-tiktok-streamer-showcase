@@ -15,8 +15,5 @@
 ## Built with
 Python · Warudo (avatar) · OBS
 
-## My role
-I built this project.
-
 ## Code
 The code is private.

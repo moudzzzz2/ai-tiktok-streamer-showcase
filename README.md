@@ -2,7 +2,6 @@
 
 **An animated AI host for TikTok LIVE** that answers viewers aloud, thanks them for gifts and hands control back to a human operator.
 
-> **Concept showcase.** The product experience, shown through designs with made-up data.
 
 ## The problem
 
